@@ -6,6 +6,14 @@
 <title>Agathe Tur – Management événementiel</title>
 <meta name="claude:search" content="Portfolio d'étudiante en management événementiel, présenté comme un carnet en feutrine posé sur un bureau. On tourne les pages pour découvrir le parcours, les expériences, les infos, les hobbies et les contacts, avec des animations de mains, de paillettes et d'appareil photo. Style CV interactif, scrapbook.">
 <style>
+  .chargement { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: #5a3520;
+    transition: opacity .6s ease, visibility .6s; }
+  .chargement.parti { opacity: 0; visibility: hidden; }
+  .chargement-boite { text-align: center; color: #fff3d6; font-family: Caveat, 'Patrick Hand', cursive; }
+  .chargement-boite p { margin: 0 0 14px; font-size: 38px; font-weight: 700; }
+  .chargement-barre { width: min(260px, 60vw); height: 12px; margin: 0 auto 8px; border-radius: 999px; background: rgba(255, 243, 214, .18); overflow: hidden; }
+  .chargement-barre i { display: block; width: 0; height: 100%; border-radius: inherit; background: #f7c933; transition: width .3s ease; }
+  .chargement-pc { font-size: 24px; opacity: .8; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #5a3520; }
   body { overscroll-behavior: none; touch-action: none; }
 
@@ -564,6 +572,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 </head>
 <body>
+<!-- écran d'attente : le carnet ne se montre qu'une fois toutes ses images arrivées (sinon, sur une connexion lente, on voit la page à moitié construite) -->
+<div class="chargement" role="status" aria-live="polite">
+  <div class="chargement-boite">
+    <p>Ouverture du carnet…</p>
+    <div class="chargement-barre"><i></i></div>
+    <span class="chargement-pc">0 %</span>
+  </div>
+</div>
+<script>
+  (function () {
+    const ecran = document.querySelector('.chargement'), barre = ecran.querySelector('i'), pc = ecran.querySelector('.chargement-pc');
+    // toutes les images du site : celles des balises <img> et celles des styles (fonds, masques)
+    const urls = new Set();
+    const ajouter = u => { if (u && !/^(data:|blob:|#|%23)/.test(u)) urls.add(new URL(u, location.href).href); };
+    document.querySelectorAll('style').forEach(st => { for (const m of st.textContent.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) ajouter(m[1]); });
+    function lancer() {
+      document.querySelectorAll('img[src]').forEach(i => ajouter(i.getAttribute('src')));
+      const liste = [...urls]; let fini = 0, parti = false;
+      const montrer = () => { if (parti) return; parti = true; ecran.classList.add('parti'); setTimeout(() => ecran.remove(), 700); };
+      const un = () => { fini++; const p = Math.round(fini / liste.length * 100); barre.style.width = p + '%'; pc.textContent = p + ' %'; if (fini >= liste.length) (document.fonts ? document.fonts.ready : Promise.resolve()).then(montrer); };
+      liste.forEach(u => { const im = new Image(); im.onload = im.onerror = un; im.src = u; });
+      if (!liste.length) montrer();
+      setTimeout(montrer, 90000);   // filet de sécurité : jamais bloqué plus d'une minute et demie
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
+  })();
+</script>
 <div class="scene">
   <div class="fond-flou"></div>
   <div class="fond-flou droite"></div>
