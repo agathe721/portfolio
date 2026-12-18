@@ -594,7 +594,7 @@
       const un = () => { fini++; const p = Math.round(fini / liste.length * 100); barre.style.width = p + '%'; pc.textContent = p + ' %'; if (fini >= liste.length) (document.fonts ? document.fonts.ready : Promise.resolve()).then(montrer); };
       liste.forEach(u => { const im = new Image(); im.onload = im.onerror = un; im.src = u; });
       if (!liste.length) montrer();
-      setTimeout(montrer, 90000);   // filet de sécurité : jamais bloqué plus d'une minute et demie
+      setTimeout(montrer, 300000);   // filet de sécurité : jamais bloqué plus de 5 minutes
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
   })();
