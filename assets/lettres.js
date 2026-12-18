@@ -1,7 +1,7 @@
 // Généré automatiquement : position des lettres du titre dans l'image (1312 × 1199)
 window.TITRE = {
  "fond": {
-  "src": "assets/titre-fond.webp",
+  "src": "assets/titre-fond.png",
   "x": 349,
   "y": 108,
   "w": 713,
