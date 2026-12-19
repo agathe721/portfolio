@@ -309,8 +309,8 @@
   .papier .etude i { display: inline-block; margin-top: 3px; font-style: normal; font-size: 21px; font-weight: 700; color: #b04477; }
   .papier .etude small { display: block; font-size: 20px; line-height: 1.15; margin-top: 2px; color: #4a4262; }
   .papier.ouverte .lisse { pointer-events: auto; cursor: pointer; }
-  .paillettes .papier { transition: translate .7s cubic-bezier(.3, .8, .3, 1); }
-  .paillettes .papier.ouverte { z-index: 35; translate: var(--ouvre-x, 0px) var(--ouvre-y, 0px); }   /* dépliée, elle passe devant le pot */   /* un clic sur la feuille la refroisse */
+  .paillettes .papier { transition: translate .7s cubic-bezier(.3, .8, .3, 1), scale .7s cubic-bezier(.3, .8, .3, 1); }
+  .paillettes .papier.ouverte { z-index: 35; translate: var(--ouvre-x, 0px) var(--ouvre-y, 0px); scale: var(--ouvre-s, 1); }   /* dépliée, elle passe devant le pot */   /* un clic sur la feuille la refroisse */
   .papier:focus-visible { outline: 3px solid #e0679a; outline-offset: 6px; border-radius: 10px; }
   .paillettes .etudes-lecteur { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* lu par les lecteurs d'écran seulement */
   /* toute la scène du pot, un peu plus petite et décalée vers la droite */
@@ -359,7 +359,7 @@
   .feuille-trieur .niveau i { width: 50px; height: 50px; border-radius: 50%; border: 6px solid var(--fonce); box-sizing: border-box; }
   .feuille-trieur .niveau i.plein { background: var(--fonce); }
   /* l'étiquette jaune « Mes hobbies ! », en haut au milieu, quand tous les documents ont été ouverts */
-  .paillettes .hobby { left: 836px; top: 28px; z-index: 60; translate: -50% 0; padding: 12px 34px 14px; border: 0; border-radius: 999px;
+  .paillettes .hobby { left: 836px; top: 28px; z-index: 60; translate: -50% 0; white-space: nowrap; padding: 12px 34px 14px; border: 0; border-radius: 999px;
     background: linear-gradient(#ffe36b, #f7c933); color: #5a3b06; font: 700 40px/1 Caveat, cursive; cursor: pointer;
     box-shadow: 0 0 0 3px #fff7cf inset, 0 5px 0 #d9a514, 0 10px 18px rgba(70, 38, 15, .35);
     opacity: 0; visibility: hidden; transform: translateY(-30px) scale(.8); pointer-events: auto;
@@ -567,6 +567,10 @@
   }
   .indice::after { content: " ↓"; }
 
+  /* ===== téléphone tenu en hauteur : des trombones plus petits laissent plus de place au carnet ===== */
+  @media (max-aspect-ratio: 3 / 4) {
+    .trombones img { height: clamp(46px, 8.4vh, 84px); }
+  }
   /* ===== téléphone tenu à l'horizontale : un écran large mais très bas ===== */
   @media (orientation: landscape) and (max-height: 500px) {
     .trombones { gap: 1vh; }
@@ -1640,12 +1644,12 @@
           const hx = mix(980, POSE.x + 40, t), hy = mix(1500, POSE.y + 150, t), r = mix(-14, -4, t);
           placerMain(hx, hy, r);
           postit.style.opacity = 1;
-          placer(postit, hx - 40 - 210, hy - 150 - 197 - 30 * (1 - t), mix(-14, ROT_POSTIT + 3, t), ` scale(${mix(1.08, 1.04, t).toFixed(3)})`);
+          placer(postit, hx - 40 - 210, hy - 150 - 197 - 30 * (1 - t), mix(-14, ROT_POSTIT + 3, t), ` scale(${(mix(1.08, 1.04, t) * (window.ECH_POSTIT || 1)).toFixed(3)})`);
         } else if (u < T[4]) {
           // ---- 5. elle le pose : il se plaque sur la table ----
           const t = doux(seg(u, T[3], T[4]));
           placerMain(POSE.x + 40, POSE.y + 150 + 10 * Math.sin(Math.PI * t), -4);
-          placer(postit, POSE.x - 210, POSE.y - 197, mix(ROT_POSTIT + 3, ROT_POSTIT, t), ` scale(${mix(1.04, 1, t).toFixed(3)})`);
+          placer(postit, POSE.x - 210, POSE.y - 197, mix(ROT_POSTIT + 3, ROT_POSTIT, t), ` scale(${(mix(1.04, 1, t) * (window.ECH_POSTIT || 1)).toFixed(3)})`);
         } else if (u < T[5]) {
           // ---- 6. et repart en bas ----
           const t = entree(seg(u, T[4], T[5]));
@@ -1894,13 +1898,15 @@
     const plusTard = (p, f, ms) => p.minuteurs.push(setTimeout(f, ms));
     const annuler = p => { p.minuteurs.forEach(clearTimeout); p.minuteurs = []; };
     const majBouton = () => ranger.classList.toggle('visible', pages.some(q => q.etat !== 'dedans'));
+    const TAILLE = () => window.TRIEUR_POSE ? window.TRIEUR_POSE.s : 1;   // posée : plus petite sur un téléphone en hauteur
     const pivoter = () => REPOS + (Math.random() * 8 - 4);   // jamais tout à fait droite : posée à la main
     // la feuille passe au-dessus de la couverture (elle en est sortie)
     function liberer(p) { window.dispatchEvent(new CustomEvent('doc-vu', { detail: 'page' + p.i })); p.etat = 'dehors'; p.el.classList.add('dehors'); p.el.style.zIndex = ++haut; majBouton(); }
     // couchée sur le bureau à un endroit libre devant le trieur
     function coucher(p, duree) {
-      const c = versTrieur(POSE[posees % 4].x, POSE[posees % 4].y); posees++;
-      p.x = c.x - CENTRE.x; p.y = c.y - CENTRE.y; p.r = pivoter(); p.s = 1; placer(p, duree || 650);
+      const ici = window.TRIEUR_POSE ? window.TRIEUR_POSE.pts[posees % 4] : POSE[posees % 4];
+      const c = versTrieur(ici.x, ici.y); posees++;
+      p.x = c.x - CENTRE.x; p.y = c.y - CENTRE.y; p.r = pivoter(); p.s = TAILLE(); placer(p, duree || 650);
     }
     // finit de sortir de dessous la couverture (vitesse constante, comme tirée), puis se couche
     function finirDeSortir(p) {
@@ -1926,7 +1932,7 @@
         k = z().width / 1672;
         depart = { cx: e.clientX, cy: e.clientY, x: p.x, y: p.y }; bouge = false; libre = null;
         p.el.classList.add('tenue'); window.PAGE_TENUE = true;
-        if (p.etat === 'dehors') { p.el.style.zIndex = ++haut; p.s = 1.015; placer(p, 160); }  // on la soulève à peine
+        if (p.etat === 'dehors') { p.el.style.zIndex = ++haut; p.s = TAILLE() * 1.015; placer(p, 160); }  // on la soulève à peine
       });
       p.el.addEventListener('pointermove', e => {
         if (!depart) return;
@@ -1944,7 +1950,7 @@
             return;
           }
           // 2. elle a passé le bord : elle est libre et se tourne doucement dans le bon sens
-          liberer(p); p.s = 1.015;
+          liberer(p); p.s = TAILLE() * 1.015;
           libre = { cx: e.clientX, cy: e.clientY, x: LIBRE, y: p.y };
           p.r = pivoter(); p.x = LIBRE; placer(p, 420);
           plusTard(p, () => { if (libre) libre.tourne = true; }, 420);
@@ -1971,10 +1977,10 @@
         if (!bouge) return rentrer(p);                                           // clic sur une feuille posée : on la range
         if (vientDeSortir) {                                                     // tout juste sortie
           if (presDuTrieur(p)) coucher(p);                                       // lâchée sur le trieur : elle va se coucher devant
-          else { p.s = 1; placer(p, 260); }                                      // sinon elle se couche là où on l'a lâchée
+          else { p.s = TAILLE(); placer(p, 260); }                                      // sinon elle se couche là où on l'a lâchée
           return;
         }
-        if (presDuTrieur(p)) rentrer(p); else { p.s = 1; placer(p, 260); }     // ramenée sur le trieur : rangée
+        if (presDuTrieur(p)) rentrer(p); else { p.s = TAILLE(); placer(p, 260); }     // ramenée sur le trieur : rangée
       };
       p.el.addEventListener('pointerup', lacher);
       p.el.addEventListener('pointercancel', lacher);
@@ -2185,8 +2191,8 @@
                  : { x: 110, y: 70, w: 1450, h: 840, mode: 'cover' },
         { x: 832, y: 165, w: 690, h: 728, mode: 'contain' },                       // 3 : zoom sur la page de droite
         { x: 832, y: 165, w: 690, h: 728, mode: 'contain' },                       // 4 : pas de dézoom, la page tourne
-        portrait ? { x: 1452, y: 0, w: 1672, h: 941, mode: 'contain' }            // 5 : la droite du bureau : en entier sur un téléphone,
-                 : { x: 1452, y: 0, w: 1672, h: 941, mode: 'infos' }                //     sur un écran large, elle remplit l'écran, coupée à gauche
+        { x: 1452, y: 0, w: 1672, h: 941, mode: 'infos' }                          // 5 : la droite du bureau remplit l'écran, coupée à gauche
+                                                                                   //     (sur un téléphone en hauteur, les objets se rangent en colonne)
       ].map(c => {
         if (c.mode === 'infos') {
           // l'image remplit toujours tout l'écran ; ce qui dépasse est coupé à gauche (et en haut si l'écran est très large)
@@ -2212,7 +2218,13 @@
       const POT = { gauche: 486, droite: 1098, haut: 250, bas: 722 };        // le pot et les étoiles, avant mise à l'échelle du groupe
       const TRIEUR = 1280;                                                    // au-delà, les onglets du trieur
       let bx = BOULE.x, by = BOULE.y, gx = 85, gy = 10, sc = .9;
-      if (A + 10 > BOULE.x) {
+      const etroit = D - A < 760;                                            // téléphone en hauteur : tout se range en colonne
+      const larg = D - A - 20;
+      if (etroit) {
+        sc = Math.min(.9, larg / (POT.droite - POT.gauche));                  // le pot et ses étoiles en haut, sous l'étiquette « Mes hobbies ! »
+        gx = A + (larg - sc * (POT.droite - POT.gauche)) / 2 - sc * POT.gauche; gy = 105 - sc * POT.haut;   // (les étoiles débordent un peu à droite du pot)
+        bx = A + 24; by = 105 + sc * (POT.bas - POT.haut) + 40;               // la boule en dessous, à gauche (le trieur est dans le coin à droite)
+      } else if (A + 10 > BOULE.x) {
         bx = A + 10;                                                          // la boule s'écarte des trombones…
         const g = bx + BOULE.w + 20 - (gx + sc * POT.gauche);
         if (gx + g + sc * POT.droite <= TRIEUR) gx += Math.max(0, g);         // …et le pot se pousse juste assez à côté d'elle
@@ -2224,17 +2236,34 @@
       }
       const pl = bx - BOULE.dx, pt = by - BOULE.dy;
       papier.style.left = pl + 'px'; papier.style.top = pt + 'px';
-      // dépliée, la feuille glisse pour rester entière dans l'écran
-      papier.style.setProperty('--ouvre-x', Math.max(0, A + 4 - (pl + 6)) + 'px');
-      papier.style.setProperty('--ouvre-y', Math.min(0, 941 - 14 - (pt + 656)) + 'px');
+      // dépliée, la feuille glisse pour rester entière dans l'écran (et rapetisse si la colonne est étroite)
+      if (etroit) {
+        const e = Math.min(1, (D - A - 10) / 484);
+        papier.style.setProperty('--ouvre-s', e.toFixed(3));
+        papier.style.setProperty('--ouvre-x', (A + 5 - (pl + 242 - 242 * e)).toFixed(1) + 'px');
+        papier.style.setProperty('--ouvre-y', (941 / 2 - 328 * e - (pt + 328 - 328 * e)).toFixed(1) + 'px');
+      } else {
+        papier.style.setProperty('--ouvre-s', 1);
+        papier.style.setProperty('--ouvre-x', Math.max(0, A + 4 - (pl + 6)) + 'px');
+        papier.style.setProperty('--ouvre-y', Math.min(0, 941 - 14 - (pt + 656)) + 'px');
+      }
+      // les pages sorties du trieur se posent dans la colonne, à sa largeur
+      const mi = (A + D) / 2;
+      // dans la colonne, le trieur descend dans son coin : il ne cache plus la boule de papier
+      const T = etroit ? { x: 120, y: 40 } : { x: 0, y: 0 };
+      const tr = z.querySelector('.trieur'); if (tr) { tr.style.left = etroit ? (870 + T.x) + 'px' : ''; tr.style.top = etroit ? (395 + T.y) + 'px' : ''; }   // (870, 395) : sa place dans le CSS
+      window.TRIEUR_POSE = etroit ? { s: Math.min(1, (D - A - 14) / 705), pts: [0, 1, 2, 3].map(i => ({ x: mi + 8 - i * 6 - T.x, y: 330 + i * 18 - T.y })) } : null;
+      window.ECH_POSTIT = etroit ? Math.min(1, (D - A - 16) / 420) : 1;
+      const ranger = z.querySelector('.ranger');
+      if (ranger) ranger.style.left = etroit ? (A + 14) + 'px' : '';
       pot.style.transform = `translate(${gx.toFixed(1)}px, ${gy.toFixed(1)}px) scale(${sc.toFixed(3)})`;
       const milieu = Math.round((A + D) / 2);
       bouton.style.left = milieu + 'px';
       // le post-it (420 × 394) se pose sur le bois libre : entre la plante et le napperon à gauche, la perforatrice
       // et la fleur à droite (x ≈ 1290), sous les rubans et le plateau (y ≈ 230)
       if (window.POSE_POSTIT) {
-        window.POSE_POSTIT.x = Math.round(Math.max(A + 226, Math.min(1290 - 226, milieu)));
-        window.POSE_POSTIT.y = 560;
+        window.POSE_POSTIT.x = etroit ? Math.round(milieu) : Math.round(Math.max(A + 226, Math.min(1290 - 226, milieu)));
+        window.POSE_POSTIT.y = etroit ? 430 : 560;
       }
     }
     let CAM = cadrages();
