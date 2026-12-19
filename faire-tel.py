@@ -13,5 +13,7 @@ for p in sorted(legeres, key=len, reverse=True):
 a = "const TACTILE = matchMedia('(pointer: coarse)').matches;"
 assert s.count(a) == 1
 s = s.replace(a, "const TACTILE = true;   // version téléphone : toujours les petites photos")
+s = re.sub(r'<script>/\* VERS-TEL.*?</script>\n', '', s, flags=re.S)   # la version téléphone ne renvoie nulle part
+assert 'VERS-TEL' not in s
 open(os.path.join(ici, 'tel.html'), 'w', encoding='utf-8').write(s)
 print('tel.html :', len(legeres), 'images allégées')
