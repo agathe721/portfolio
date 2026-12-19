@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* VERS-TEL : un téléphone part tout de suite vers la version téléphone (mobile.html, une page simple et légère) ; ?ordi pour rester ici */
+<script>/* VERS-TEL : un téléphone part tout de suite vers le carnet allégé (tel.html) ; ?ordi pour rester ici */
   (function () {
     var petit = Math.max(screen.width, screen.height) < 1100 && matchMedia('(pointer: coarse)').matches;
-    if (petit && !/[?&]ordi\b/.test(location.search)) location.replace(location.pathname.replace(/(index\.html)?$/, '') + 'mobile' + location.search + location.hash);
+    if (petit && !/[?&]ordi\b/.test(location.search)) location.replace(location.pathname.replace(/(index\.html)?$/, '') + 'tel' + location.search + location.hash);
   })();
 </script>
 <title>Agathe Tur – Management événementiel</title>
-<meta name="version" content="20261219-180721">
+<meta name="version" content="20261219-181436">
 <meta name="claude:search" content="Portfolio d'étudiante en management événementiel, présenté comme un carnet en feutrine posé sur un bureau. On tourne les pages pour découvrir le parcours, les expériences, les infos, les hobbies et les contacts, avec des animations de mains, de paillettes et d'appareil photo. Style CV interactif, scrapbook.">
 <style>
   .chargement { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: #5a3520;

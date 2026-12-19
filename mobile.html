@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agathe Tur – Management événementiel</title>
-<meta name="version" content="20261219-180721">
+<meta name="version" content="20261219-181436">
 <meta name="description" content="Portfolio d'Agathe Tur, étudiante en management, à la recherche d'un stage dans l'événementiel.">
 <meta name="theme-color" content="#b97a52">
 <!-- Version téléphone : une simple page qu'on fait défiler, très légère (les images n'arrivent qu'en approchant) -->
@@ -118,6 +118,7 @@
   .postit i { font-style: normal; width: 22px; text-align: center; flex: none; }
   .postit small { display: block; font-size: 16px; color: #6b5a2a; margin: -6px 0 8px 32px; }
 
+  .plante { background: #fff6d6; border-radius: 12px; padding: 10px 14px; font-size: 17px; margin: 0 0 14px; box-shadow: 0 2px 6px rgba(60, 30, 15, .25); }
   footer { text-align: center; font-size: 16px; color: #fff3e6; padding: 0 0 30px; }
   footer a { color: #fff3e6; }
   .nouvelle-version { position: fixed; left: 50%; top: 70px; translate: -50% 0; z-index: 20; background: #ffe28a; border: 0; border-radius: 999px;
@@ -194,6 +195,7 @@
 </nav>
 
 <main>
+  <p class="plante" hidden>Ton téléphone n’a pas réussi à afficher le carnet animé, alors voici sa version simple. <a href="tel?anime">Réessayer le carnet animé</a></p>
   <section id="accueil">
     <div class="carnet">
       <a href="#moi" aria-label="Voir mon parcours"><img class="couverture" src="mobile/couverture.webp" width="760" height="695" alt="Carnet « Management événementiel » d'Agathe Tur : stage de 2 à 4 mois à partir de mai 2027, en France ou à l'international">
@@ -302,7 +304,7 @@
     </div>
   </section>
 </main>
-<footer><a href="./?ordi">Voir la version ordinateur (carnet animé)</a></footer>
+<footer><a href="tel?anime">Voir le carnet animé</a> · <a href="./?ordi">Version ordinateur</a></footer>
 
 <script>
   // les expériences et le bénévolat
@@ -350,6 +352,7 @@
   });
 
 
+  if (/[?&]plante\b/.test(location.search)) document.querySelector('.plante').hidden = false;
   // ================= LES ANIMATIONS =================
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

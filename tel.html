@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* FILET : la page précédente s'est arrêtée d'un coup (le téléphone l'a fermée) → version simple */
+  (function () {
+    try {
+      var k = 'carnet-vivant', v = +sessionStorage.getItem(k);
+      if (v && Date.now() - v < 30000 && !/[?&]anime\b/.test(location.search)) { sessionStorage.removeItem(k); location.replace('mobile.html?plante'); return; }
+      var vivre = function () { sessionStorage.setItem(k, Date.now()); };
+      vivre(); setInterval(vivre, 2000);
+      addEventListener('pagehide', function () { sessionStorage.removeItem(k); });
+    } catch (e) {}
+  })();
+</script>
 <title>Agathe Tur – Management événementiel</title>
-<meta name="version" content="20261219-180721">
+<meta name="version" content="20261219-181436">
 <meta name="claude:search" content="Portfolio d'étudiante en management événementiel, présenté comme un carnet en feutrine posé sur un bureau. On tourne les pages pour découvrir le parcours, les expériences, les infos, les hobbies et les contacts, avec des animations de mains, de paillettes et d'appareil photo. Style CV interactif, scrapbook.">
 <style>
   .chargement { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: #5a3520;
@@ -608,6 +619,9 @@
     .fiche ul { font-size: 18px; } .fiche li { margin-bottom: 4px; }
     .fiche .fermer { width: 32px; height: 32px; font-size: 20px; }
   }
+  /* version téléphone : fonds déjà floutés, aucun filtre */
+  .fond-flou { filter: none !important; background-image: url(t/flou-gauche.webp) !important; }
+  .fond-flou.droite { background-image: url(t/flou-droite.webp) !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1430,7 +1444,7 @@
     const toile = zone.querySelector('canvas'), ctx = toile.getContext('2d');
     const debout = zone.querySelector('.pot-debout'), couche = zone.querySelector('.pot-couche');
     const bouchon = zone.querySelector('.bouchon'), main = zone.querySelector('.main');
-    const Q = matchMedia('(pointer: coarse)').matches ? 1 : 1.5;   // sur téléphone, un dessin plus léger pour la mémoire
+    const Q = 0.7;   // sur téléphone, un dessin plus léger pour la mémoire
     toile.width = 1672 * Q; toile.height = 941 * Q;
 
     // ---- repères (pixels de cette moitié du bureau), calés sur les images du GIF ----
@@ -2579,7 +2593,7 @@
     const etoiles = [];
     let dernier = null, boucle = null, dpr = 1;
     function taille() {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = 1;
       toile.width = innerWidth * dpr; toile.height = innerHeight * dpr;
     }
     taille(); window.addEventListener('resize', taille);
@@ -2677,7 +2691,7 @@
     const photos = [...document.querySelectorAll('.photo-moi')], notes = [...document.querySelectorAll('.note-moi')];
     await Promise.all([fond.decode(), ...photos.map(p => p.decode()), document.fonts.load('700 20px Caveat')]);
     await new Promise(r => setTimeout(r, 300));          // le temps que les notes choisissent leur taille d'écriture
-    const E = matchMedia('(pointer: coarse)').matches ? 1.4 : 2, cv = document.createElement('canvas'); cv.width = 1672 * E; cv.height = 941 * E;   // moins lourd sur téléphone
+    const E = 1, cv = document.createElement('canvas'); cv.width = 1672 * E; cv.height = 941 * E;   // moins lourd sur téléphone
     const ctx = cv.getContext('2d');
     ctx.drawImage(fond, 0, 0, cv.width, cv.height);
     // les photos : coins calculés à partir de leur transformation, clip qui épargne le washi tape et l'étoile
