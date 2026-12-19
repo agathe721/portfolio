@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agathe Tur – Management événementiel</title>
-<meta name="version" content="20261219-165146">
+<meta name="version" content="20261219-170149">
 <meta name="claude:search" content="Portfolio d'étudiante en management événementiel, présenté comme un carnet en feutrine posé sur un bureau. On tourne les pages pour découvrir le parcours, les expériences, les infos, les hobbies et les contacts, avec des animations de mains, de paillettes et d'appareil photo. Style CV interactif, scrapbook.">
 <style>
   .chargement { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: #5a3520;
@@ -453,10 +453,10 @@
   /* la manche continue jusque sous l'écran : la dernière ligne de l'image, répétée */
   .porte .bras-hobby::after { content: ""; position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 300vh;
     background: var(--manche) 0 0 / 100% 1px repeat-y; }
-  .viseur { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .viseur { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: #120e10; }   /* le noir autour de la fenêtre (la fenêtre est opaque) */
   .viseur.ouvert { pointer-events: auto; }
   .viseur .fenetre { position: absolute; left: 50%; top: 45%; width: min(94vw, 122vh); aspect-ratio: 3 / 2; translate: -50% -50%;
-    border-radius: 30px; box-shadow: 0 0 0 200vmax #120e10, inset 0 0 70px 24px rgba(0, 0, 0, .55); container-type: inline-size; }
+    border-radius: 30px; box-shadow: inset 0 0 70px 24px rgba(0, 0, 0, .55); container-type: inline-size; }
   .viseur .fenetre::before { content: ""; position: absolute; inset: 24px; z-index: 2; --c: rgba(255, 246, 228, .8);
     background: linear-gradient(var(--c) 0 0) left top / 48px 3px, linear-gradient(var(--c) 0 0) left top / 3px 48px,
       linear-gradient(var(--c) 0 0) right top / 48px 3px, linear-gradient(var(--c) 0 0) right top / 3px 48px,
@@ -572,6 +572,13 @@
   .nouvelle-version { position: fixed; left: 50%; top: 12px; translate: -50% 0; z-index: 99999; max-width: calc(100vw - 24px);
     padding: 8px 18px 10px; border: 0; border-radius: 999px; cursor: pointer; background: linear-gradient(#ffe36b, #f7c933);
     color: #5a3b06; font: 700 20px/1.1 Caveat, cursive; box-shadow: 0 0 0 2px #fff7cf inset, 0 4px 0 #d9a514, 0 8px 16px rgba(40, 20, 10, .35); }
+  /* ===== écran tactile (téléphone, tablette) : moins de calques et de filtres, pour ne pas épuiser la mémoire de Safari ===== */
+  @media (pointer: coarse) {
+    .polaroid, .paillettes img, .feuille-trieur, .porte, .grande-etoile, .main { will-change: auto; }
+    .trieur .chemise { filter: drop-shadow(0 10px 14px rgba(70, 35, 15, .32)); }
+    .feuille-trieur.dehors, .feuille-trieur.dehors.tenue { filter: drop-shadow(0 4px 6px rgba(70, 38, 15, .3)); }
+    .fond-flou { filter: blur(12px) brightness(.75) saturate(1.1); }
+  }
   /* ===== téléphone tenu en hauteur : des trombones plus petits laissent plus de place au carnet ===== */
   @media (max-aspect-ratio: 3 / 4) {
     .trombones img { height: clamp(42px, 7.2vh, 84px); }
@@ -1378,7 +1385,7 @@
     const toile = zone.querySelector('canvas'), ctx = toile.getContext('2d');
     const debout = zone.querySelector('.pot-debout'), couche = zone.querySelector('.pot-couche');
     const bouchon = zone.querySelector('.bouchon'), main = zone.querySelector('.main');
-    const Q = 1.5;
+    const Q = matchMedia('(pointer: coarse)').matches ? 1 : 1.5;   // sur téléphone, un dessin plus léger pour la mémoire
     toile.width = 1672 * Q; toile.height = 941 * Q;
 
     // ---- repères (pixels de cette moitié du bureau), calés sur les images du GIF ----
@@ -2604,7 +2611,7 @@
       ctx.fillText(ch, -lw / 2, 0); ctx.restore();
       pos += lw;
     }
-    cv.toBlob(b => { if (b) document.documentElement.style.setProperty('--couv', `url(${URL.createObjectURL(b)})`); }, 'image/jpeg', .93);
+    cv.toBlob(b => { if (b) document.documentElement.style.setProperty('--couv', `url(${URL.createObjectURL(b)})`); cv.width = cv.height = 0; }, 'image/jpeg', .93);
   })();
 
   /* ---------- notes de la page « Moi » : la plus grande écriture qui tienne sur les lignes du papier ---------- */
@@ -2624,7 +2631,7 @@
     const photos = [...document.querySelectorAll('.photo-moi')], notes = [...document.querySelectorAll('.note-moi')];
     await Promise.all([fond.decode(), ...photos.map(p => p.decode()), document.fonts.load('700 20px Caveat')]);
     await new Promise(r => setTimeout(r, 300));          // le temps que les notes choisissent leur taille d'écriture
-    const E = 2, cv = document.createElement('canvas'); cv.width = 1672 * E; cv.height = 941 * E;
+    const E = matchMedia('(pointer: coarse)').matches ? 1.4 : 2, cv = document.createElement('canvas'); cv.width = 1672 * E; cv.height = 941 * E;   // moins lourd sur téléphone
     const ctx = cv.getContext('2d');
     ctx.drawImage(fond, 0, 0, cv.width, cv.height);
     // les photos : coins calculés à partir de leur transformation, clip qui épargne le washi tape et l'étoile
@@ -2670,7 +2677,7 @@
       ctx.restore();
       copie.remove();
     });
-    cv.toBlob(b => { if (b) document.documentElement.style.setProperty('--page-moi', `url(${URL.createObjectURL(b)})`); }, 'image/jpeg', .92);
+    cv.toBlob(b => { if (b) document.documentElement.style.setProperty('--page-moi', `url(${URL.createObjectURL(b)})`); cv.width = cv.height = 0; }, 'image/jpeg', .92);   // on libère la mémoire du dessin
   })();
 
   /* ---------- l'étiquette « Bénévolat » du pot de paillettes : grande, à plat, bien lisible ---------- */
