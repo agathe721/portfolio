@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agathe Tur – Management événementiel</title>
+<meta name="version" content="20261219-155241">
 <meta name="claude:search" content="Portfolio d'étudiante en management événementiel, présenté comme un carnet en feutrine posé sur un bureau. On tourne les pages pour découvrir le parcours, les expériences, les infos, les hobbies et les contacts, avec des animations de mains, de paillettes et d'appareil photo. Style CV interactif, scrapbook.">
 <style>
   .chargement { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: #5a3520;
@@ -567,6 +568,10 @@
   }
   .indice::after { content: " ↓"; }
 
+  /* l'étiquette qui propose la nouvelle version du carnet */
+  .nouvelle-version { position: fixed; left: 50%; top: 12px; translate: -50% 0; z-index: 99999; max-width: calc(100vw - 24px);
+    padding: 8px 18px 10px; border: 0; border-radius: 999px; cursor: pointer; background: linear-gradient(#ffe36b, #f7c933);
+    color: #5a3b06; font: 700 20px/1.1 Caveat, cursive; box-shadow: 0 0 0 2px #fff7cf inset, 0 4px 0 #d9a514, 0 8px 16px rgba(40, 20, 10, .35); }
   /* ===== téléphone tenu en hauteur : des trombones plus petits laissent plus de place au carnet ===== */
   @media (max-aspect-ratio: 3 / 4) {
     .trombones img { height: clamp(46px, 8.4vh, 84px); }
@@ -2697,6 +2702,33 @@
       const b = await new Promise(r => cv.toBlob(r, 'image/png'));
       if (b) img.src = URL.createObjectURL(b);
     }
+  })();
+</script>
+<script>
+  /* ---------- mise à jour : un onglet resté ouvert reçoit la dernière version du carnet ----------
+     version.txt (mis en ligne avec chaque nouvelle version) dit quelle version est en ligne :
+     si elle a changé, on recharge quand on revient sur l'onglet, ou on le propose si on est en train de regarder. */
+  (function () {
+    const ICI = document.querySelector('meta[name="version"]')?.content;
+    if (!ICI || location.protocol === 'file:') return;
+    let propose = false;
+    async function enLigne() {
+      try { const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }); return r.ok ? (await r.text()).trim() : null; }
+      catch (e) { return null; }
+    }
+    async function verifier(retour) {
+      const v = await enLigne();
+      if (!v || v === ICI) return;
+      if (retour) { location.reload(); return; }                    // on revient sur l'onglet : on prend directement la nouvelle version
+      if (propose) return; propose = true;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'nouvelle-version';
+      b.textContent = 'Nouvelle version du carnet : toucher pour mettre à jour';
+      b.addEventListener('click', () => location.reload());
+      document.body.appendChild(b);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verifier(true); });
+    window.addEventListener('pageshow', e => { if (e.persisted) verifier(true); });   // page ressortie de la mémoire du navigateur
+    setInterval(() => { if (document.visibilityState === 'visible') verifier(false); }, 5 * 60 * 1000);
   })();
 </script>
 </body>
