@@ -566,6 +566,28 @@
     transition: opacity .6s;
   }
   .indice::after { content: " ↓"; }
+
+  /* ===== téléphone tenu à l'horizontale : un écran large mais très bas ===== */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .trombones { gap: 1vh; }
+    .trombones img { height: max(44px, 13.4vh); }
+    .indice { left: auto; right: 12px; bottom: 10px; transform: none; }                /* à côté du carnet, pas sur le bouton */
+    /* l'appareil photo : le viseur prend toute la hauteur, les boutons se serrent dessous */
+    .viseur .fenetre { top: calc(50% - 25px); width: min(94vw, (100vh - 66px) * 1.5); border-radius: 20px; }
+    .viseur .fenetre::before { inset: 14px; }
+    .viseur .baisser { bottom: 8px; padding: 3px 20px 5px; font-size: 22px; }
+    .viseur .tourner { bottom: 8px; width: 36px; height: 36px; font-size: 26px; padding: 0 0 3px; }
+    .viseur .tourner.avant { left: max(3vw, calc(50% - 170px)); } .viseur .tourner.apres { right: max(3vw, calc(50% - 170px)); }
+    /* les fiches des étoiles : plus compactes, pour lire sans trop défiler */
+    .zoom-etoile { gap: 4vw; padding: 3vh 4vw; }
+    .grande-etoile { width: min(26vw, 52vh); }
+    .fiche { width: min(460px, 54vw); max-height: 90vh; padding: 34px 22px 14px; }
+    .fiche::before { width: 90px; height: 24px; margin-left: -45px; }
+    .fiche .etiquette { font-size: 16px; margin-bottom: 2px; }
+    .fiche h3 { font-size: 25px; } .fiche .structure { font-size: 19px; } .fiche .infos { font-size: 15px; margin-bottom: 6px; }
+    .fiche ul { font-size: 18px; } .fiche li { margin-bottom: 4px; }
+    .fiche .fermer { width: 32px; height: 32px; font-size: 20px; }
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2130,8 +2152,10 @@
       ].map(c => {
         if (c.mode === 'infos') {
           // l'image remplit toujours tout l'écran ; ce qui dépasse est coupé à gauche (et en haut si l'écran est très large)
-          const W = innerWidth, H = innerHeight, k = Math.max(W / c.w, H / c.h), vu = W / k;
-          const L = Math.max(0, c.w - vu);                                  // calée à droite : le trieur reste dans son coin
+          // téléphone à l'horizontale : le bureau tient en entier en hauteur (sinon le haut, où se posent les feuilles, serait coupé)
+          const W = innerWidth, H = innerHeight, bas = W > H && H < 500;
+          const k = bas ? H / c.h : Math.max(W / c.w, H / c.h), vu = W / k;
+          const L = bas ? c.w - vu : Math.max(0, c.w - vu);                 // calée à droite : le trieur reste dans son coin
           disposerInfos(L + (MARGE + 14) / k, L + vu);
           const cy = c.h * k > H ? c.y + c.h - H / 2 / k : c.y + c.h / 2;
           return { k, cx: c.x + L + vu / 2, cy, ox: W / 2 };
