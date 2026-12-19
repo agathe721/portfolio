@@ -466,7 +466,7 @@
   .diapos { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; overflow: clip; --k: 0; }
   .hobbies { position: absolute; inset: 0; overflow: hidden; background: #f6ecdc;
     translate: calc((var(--n) - var(--k)) * 100%) 0; transition: translate .9s cubic-bezier(.65, 0, .25, 1);
-    display: grid; grid-template-columns: 65fr 35fr; gap: 2.4cqw; padding: 3cqw; box-sizing: border-box; }
+    display: grid; grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); grid-template-rows: minmax(0, 1fr); gap: 2.4cqw; padding: 3cqw; box-sizing: border-box; }
   .hobbies::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 6cqw 1.5cqw rgba(0, 0, 0, .45); }
   /* les photos en vrac, comme jetées sur la table : penchées, de tailles différentes, elles se chevauchent */
   .mosaique { position: relative; min-height: 0; }
@@ -476,11 +476,11 @@
     transition: opacity .35s ease, scale .6s cubic-bezier(.25, 1.4, .5, 1), translate .6s cubic-bezier(.25, 1.4, .5, 1), rotate .3s ease;
     transition-delay: calc(var(--i) * 90ms); }
   /* la grille de magazine : des cases de tailles différentes qui s'emboîtent, sans trou */
-  .mosaique.grille { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); gap: .9cqw; }
+  .mosaique.grille { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: .9cqw; height: 100%; }   /* minmax(0, …) : des cases fixes, que la taille des photos ne peut pas agrandir (Safari) */
   .mosaique.grille img { position: static; width: 100%; height: 100%; min-width: 0; min-height: 0; padding: .4cqw; }
   /* une seule grande photo, posée un peu de travers */
   .mosaique.solo { display: grid; place-items: center; }
-  .hobbies.guitare { grid-template-columns: 74fr 26fr; }   /* la photo prend plus de place */
+  .hobbies.guitare { grid-template-columns: minmax(0, 74fr) minmax(0, 26fr); }   /* la photo prend plus de place */
   .mosaique.solo img { position: static; width: 100%; height: auto; aspect-ratio: 799 / 449; padding: .8cqw; }
   .viseur.montre .hobbies.vue .mosaique img:hover { z-index: 20; scale: 1.08; rotate: 0deg; transition-delay: 0s; }
   .hobbies .texte { align-self: center; color: #2c2247; font-family: Caveat, cursive; padding-right: 1.5cqw;
@@ -504,7 +504,7 @@
   /* écran en hauteur : les photos au-dessus, le texte en dessous */
   @media (max-aspect-ratio: 4 / 5) {
     .viseur .fenetre { width: 90vw; aspect-ratio: 9 / 16; top: 45%; }
-    .hobbies { grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap: 4cqw; padding: 6cqw 6cqw 10cqw; }
+    .hobbies { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 4cqw; padding: 6cqw 6cqw 10cqw; }
     .hobbies h3 { font-size: 8.4cqw; } .hobbies p, .hobbies ul { font-size: 4.4cqw; } .hobbies ul { padding-left: 5cqw; }
     .hobbies li::marker { font-size: 3.6cqw; }
   }
