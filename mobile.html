@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agathe Tur – Management événementiel</title>
-<meta name="version" content="20261219-175239">
+<meta name="version" content="20261219-180721">
 <meta name="description" content="Portfolio d'Agathe Tur, étudiante en management, à la recherche d'un stage dans l'événementiel.">
 <meta name="theme-color" content="#b97a52">
 <!-- Version téléphone : une simple page qu'on fait défiler, très légère (les images n'arrivent qu'en approchant) -->
@@ -23,6 +23,8 @@
   body::before { content: ""; position: fixed; inset: 0; z-index: -1;
     background: linear-gradient(rgba(150, 92, 58, .55), rgba(120, 70, 45, .7)), #b97a52; }
   img { display: block; max-width: 100%; }
+  html, body { overflow-x: hidden; }   /* rien ne dépasse sur le côté, même pendant les animations */
+  main { overflow-x: clip; }
   h2, h3, .main { font-family: Caveat, cursive; }
 
   /* les trombones, en haut : on va directement à une partie */
@@ -120,6 +122,65 @@
   footer a { color: #fff3e6; }
   .nouvelle-version { position: fixed; left: 50%; top: 70px; translate: -50% 0; z-index: 20; background: #ffe28a; border: 0; border-radius: 999px;
     padding: 8px 18px; font: 700 20px Caveat, cursive; box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
+
+  /* ================= LES ANIMATIONS (légères : seulement des déplacements et des fondus) ================= */
+  /* la couverture : elle arrive en se posant, et s'ouvre quand on la touche */
+  .carnet { position: relative; perspective: 1400px; }
+  .carnet a { display: block; transform-origin: 4% 50%; transition: transform .9s cubic-bezier(.5, 0, .3, 1), opacity .9s; animation: poser 1.1s cubic-bezier(.2, .9, .3, 1.15) both; }
+  .carnet.ouvre a { transform: rotateY(-105deg); opacity: .2; }
+  .carnet svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  @keyframes poser { from { transform: translateY(40px) rotate(-6deg) scale(.92); opacity: 0; } }
+  .indice { animation: rebond 1.6s ease-in-out infinite; }
+  @keyframes rebond { 50% { transform: translateY(6px); } }
+
+  /* ce qui apparaît en faisant défiler */
+  .apparait { opacity: 0; transform: translateY(34px); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .9, .3, 1.1); transition-delay: var(--d, 0s); }
+  .apparait.vu { opacity: 1; transform: none; }
+  .polaroid.apparait { transform: translateY(-40px) rotate(-14deg) scale(1.08); }
+  .polaroid.apparait.vu { transform: none; }
+  .feuille.apparait { transform: translateX(-60px) rotate(-3deg); }
+  .feuille.apparait.vu { transform: none; }
+  .postit.apparait { transform: translateY(-60px) rotate(-8deg); transform-origin: 50% 0; transition-timing-function: ease, cubic-bezier(.3, 1.6, .5, 1); transition-duration: .7s, 1s; }
+  .postit.apparait.vu { transform: none; }
+  .grille img.apparait { transform: scale(.4) rotate(12deg); }
+  .grille img.apparait.vu { transform: none; }
+
+  /* le trombone de la partie où l'on est */
+  nav img { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  nav a.ici img { transform: translateY(2px) scale(1.18) rotate(-6deg); }
+
+  /* la traînée d'étoiles qui suit le doigt */
+  .eclat { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; font-size: 16px; line-height: 1; color: #ffd76a;
+    text-shadow: 0 0 6px #fff, 0 0 10px #ff9fcf; animation: eclat .9s ease-out forwards; }
+  @keyframes eclat { to { opacity: 0; transform: translate(var(--x), var(--y)) scale(.3) rotate(160deg); } }
+
+  /* le pot de paillettes du bénévolat : il se renverse, les paillettes tombent, les étoiles s'allument */
+  .pot { position: relative; height: 130px; margin: 0 0 6px; }
+  .pot img { position: absolute; left: calc(50% + 6px); top: 6px; width: 72px; height: auto; transform-origin: 50% 60%; transition: transform 1s cubic-bezier(.5, -.3, .3, 1.3); }
+  .pot.vu img { transform: rotate(-100deg) translate(-8px, 0); }
+  .pot i { position: absolute; left: calc(50% - 24px); top: 50px; width: 7px; height: 7px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle at 35% 35%, #fff, #ff7fb6 45%, #d63f86); }
+  .pot.vu i { animation: tombe 1.4s cubic-bezier(.4, 0, .7, 1) forwards; animation-delay: calc(.6s + var(--k) * .04s); }
+  @keyframes tombe { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(200deg); } }
+  .etoile img { transition: transform .8s cubic-bezier(.3, 1.6, .5, 1), filter .8s; }
+  .etoile.apparait img { transform: scale(0) rotate(-90deg); }
+  .etoile.vu img { transform: none; animation: briller 2.6s ease-in-out 1.2s infinite; }
+  @keyframes briller { 50% { transform: scale(1.1) rotate(6deg); } }
+
+  /* une photo des hobbies en grand */
+  .zoom { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(30, 18, 22, .82); opacity: 0; transition: opacity .3s; }
+  .zoom.ouvert { opacity: 1; }
+  .zoom img { max-width: 100%; max-height: 86vh; border: 8px solid #fff; border-radius: 3px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+    transform: scale(.5) rotate(-8deg); transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+  .zoom.ouvert img { transform: rotate(-1.5deg); }
+  .zoom p { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; color: #fff; font: 700 24px Caveat, cursive; margin: 0; }
+  .grille img { cursor: zoom-in; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .apparait { opacity: 1 !important; transform: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -134,7 +195,23 @@
 
 <main>
   <section id="accueil">
-    <a href="#moi" aria-label="Voir mon parcours"><img class="couverture" src="mobile/couverture.webp" width="760" height="695" alt="Carnet « Management événementiel » d'Agathe Tur : stage de 2 à 4 mois à partir de mai 2027, en France ou à l'international"></a>
+    <div class="carnet">
+      <a href="#moi" aria-label="Voir mon parcours"><img class="couverture" src="mobile/couverture.webp" width="760" height="695" alt="Carnet « Management événementiel » d'Agathe Tur : stage de 2 à 4 mois à partir de mai 2027, en France ou à l'international">
+      <svg viewBox="0 0 1312 1199" aria-hidden="true">
+        <defs>
+          <radialGradient id="iris" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#2f7080"/><stop offset=".6" stop-color="#1b4b57"/><stop offset="1" stop-color="#0d2830"/></radialGradient>
+          <radialGradient id="blanc" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f1eef1"/><stop offset="1" stop-color="#d9d4dc"/></radialGradient>
+          <clipPath id="clipL"><ellipse cx="600" cy="585" rx="29" ry="30" transform="rotate(-10 600 585)"/></clipPath>
+          <clipPath id="clipR"><ellipse cx="719" cy="612" rx="33.5" ry="28.5" transform="rotate(4 719 612)"/></clipPath>
+        </defs>
+        <g clip-path="url(#clipL)"><ellipse cx="600" cy="585" rx="33" ry="34" transform="rotate(-10 600 585)" fill="url(#blanc)"/>
+          <g class="pupille" data-cx="600" data-cy="585" data-rx="29" data-ry="30"><circle r="21" fill="url(#iris)" stroke="#0a1f25" stroke-width="2"/><circle r="8.8" fill="#0a1d22"/><circle r="4.2" cx="-7" cy="-8" fill="#fff" opacity=".85"/></g>
+          <rect class="paupiere" x="560" y="540" width="80" height="0" fill="#f2c9a8"/></g>
+        <g clip-path="url(#clipR)"><ellipse cx="719" cy="612" rx="37.5" ry="32.5" transform="rotate(4 719 612)" fill="url(#blanc)"/>
+          <g class="pupille" data-cx="719" data-cy="612" data-rx="33.5" data-ry="28.5"><circle r="22" fill="url(#iris)" stroke="#0a1f25" stroke-width="2"/><circle r="9.2" fill="#0a1d22"/><circle r="4.4" cx="-7.7" cy="-8.4" fill="#fff" opacity=".85"/></g>
+          <rect class="paupiere" x="680" y="570" width="80" height="0" fill="#f2c9a8"/></g>
+      </svg></a>
+    </div>
     <p class="indice">Fais défiler vers le bas ↓</p>
   </section>
 
@@ -184,6 +261,7 @@
 
     <div class="benevolat">
       <h3 class="titre-bloc">Bénévolat</h3>
+      <div class="pot" aria-hidden="true"><img src="mobile/pot.webp" alt="" width="200" height="310"></div>
       <div id="liste-benevolat"></div>
     </div>
   </section>
@@ -270,6 +348,101 @@
     g.dataset.photos.split('|').forEach(p => { const [n, alt] = p.split(':');
       const i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = alt; i.src = `mobile/h-${n}.webp`; g.append(i); });
   });
+
+
+  // ================= LES ANIMATIONS =================
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // les yeux de la couverture suivent le doigt (et regardent autour d'eux quand personne ne touche)
+  (function () {
+    const svg = document.querySelector('.carnet svg'), pupilles = [...svg.querySelectorAll('.pupille')];
+    const yeux = pupilles.map(p => ({ p, cx: +p.dataset.cx, cy: +p.dataset.cy, rx: +p.dataset.rx, ry: +p.dataset.ry, x: +p.dataset.cx, y: +p.dataset.cy, tx: +p.dataset.cx, ty: +p.dataset.cy }));
+    let dernier = 0, visible = true;
+    const viser = (X, Y) => {
+      const m = svg.getScreenCTM(); if (!m) return;
+      const pt = new DOMPoint(X, Y).matrixTransform(m.inverse());
+      yeux.forEach(e => { const dx = pt.x - e.cx, dy = pt.y - e.cy, d = Math.hypot(dx, dy) || 1, r = Math.min(1, d / 220);
+        e.tx = e.cx + dx / d * (e.rx - 9) * r; e.ty = e.cy + dy / d * (e.ry - 9) * r; });
+      dernier = performance.now();
+    };
+    addEventListener('touchstart', e => viser(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    addEventListener('touchmove', e => viser(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    addEventListener('pointermove', e => viser(e.clientX, e.clientY), { passive: true });
+    new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible) requestAnimationFrame(boucle); }).observe(svg);
+    // cligner des yeux de temps en temps
+    const paupieres = [...svg.querySelectorAll('.paupiere')];
+    const cligner = () => { if (!calme) { paupieres.forEach(p => p.setAttribute('height', 90)); setTimeout(() => paupieres.forEach(p => p.setAttribute('height', 0)), 140); } setTimeout(cligner, 2500 + Math.random() * 3500); };
+    setTimeout(cligner, 2200);
+    function boucle(t) {
+      if (!visible) return;
+      if (t - dernier > 2500) {   // personne ne touche : les yeux regardent doucement autour
+        const a = t / 1400; yeux.forEach(e => { e.tx = e.cx + Math.cos(a) * (e.rx - 10) * .8; e.ty = e.cy + Math.sin(a * 1.3) * (e.ry - 10) * .5; });
+      }
+      yeux.forEach(e => { e.x += (e.tx - e.x) * .2; e.y += (e.ty - e.y) * .2; e.p.setAttribute('transform', `translate(${e.x.toFixed(1)} ${e.y.toFixed(1)})`); });
+      requestAnimationFrame(boucle);
+    }
+    requestAnimationFrame(boucle);
+  })();
+
+  // la couverture s'ouvre quand on la touche, puis on descend vers « Moi »
+  (function () {
+    const carnet = document.querySelector('.carnet'), lien = carnet.querySelector('a');
+    lien.addEventListener('click', e => {
+      if (calme) return; e.preventDefault();
+      carnet.classList.add('ouvre');
+      setTimeout(() => document.getElementById('moi').scrollIntoView({ behavior: 'smooth' }), 550);
+      setTimeout(() => carnet.classList.remove('ouvre'), 1800);
+    });
+  })();
+
+  // ce qui apparaît en faisant défiler : les pages, les polaroïds, les feuilles, les étoiles, le post-it
+  (function () {
+    const cibles = [...document.querySelectorAll('.page > h2, .polaroid, .fiche-xp, .papier, .feuille, .etoile, .hobby > h3, .hobby > p, .grille img, .guitare img, .postit, .pot')];
+    cibles.forEach(c => c.classList.add('apparait'));
+    document.querySelectorAll('.grille').forEach(g => [...g.children].forEach((im, i) => im.style.setProperty('--d', (i % 3) * .08 + 's')));
+    document.querySelectorAll('.polaroids .polaroid').forEach((p, i) => p.style.setProperty('--d', i * .15 + 's'));
+    document.querySelectorAll('.etoile').forEach((p, i) => p.style.setProperty('--d', .9 + i * .25 + 's'));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    cibles.forEach(c => io.observe(c));
+    // les paillettes du pot
+    const pot = document.querySelector('.pot');
+    for (let k = 0; k < 26; k++) { const i = document.createElement('i'); i.style.setProperty('--k', k);
+      i.style.setProperty('--x', (Math.random() * -110 + 10) + 'px'); i.style.setProperty('--y', (30 + Math.random() * 45) + 'px'); pot.append(i); }
+  })();
+
+  // le trombone de la partie qu'on regarde se soulève
+  (function () {
+    const liens = [...document.querySelectorAll('nav a')], parts = liens.map(a => document.querySelector(a.getAttribute('href')));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) liens.forEach((a, i) => a.classList.toggle('ici', parts[i] === e.target)); }), { rootMargin: '-45% 0px -50% 0px' });
+    parts.forEach(p => io.observe(p));
+  })();
+
+  // la traînée d'étoiles qui suit le doigt
+  (function () {
+    if (calme) return;
+    let n = 0, t0 = 0;
+    const semer = (x, y) => {
+      const t = performance.now(); if (t - t0 < 45 || n > 24) return; t0 = t; n++;
+      const e = document.createElement('span'); e.className = 'eclat'; e.textContent = Math.random() < .5 ? '✦' : '★';
+      e.style.left = x - 8 + 'px'; e.style.top = y - 8 + 'px';
+      e.style.setProperty('--x', (Math.random() * 40 - 20) + 'px'); e.style.setProperty('--y', (Math.random() * 30 + 10) + 'px');
+      e.style.fontSize = 10 + Math.random() * 12 + 'px';
+      document.body.append(e); e.addEventListener('animationend', () => { e.remove(); n--; });
+    };
+    addEventListener('touchmove', e => semer(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    addEventListener('touchstart', e => semer(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  })();
+
+  // une photo des hobbies touchée s'ouvre en grand
+  (function () {
+    document.querySelectorAll('.grille img, .guitare img').forEach(im => im.addEventListener('click', () => {
+      const z = document.createElement('div'); z.className = 'zoom'; z.setAttribute('role', 'dialog');
+      const g = document.createElement('img'); g.alt = im.alt; g.src = im.src.replace('mobile/h-', 'assets/hobby/m/');
+      const p = document.createElement('p'); p.textContent = im.alt;
+      z.append(g, p); document.body.append(z); requestAnimationFrame(() => requestAnimationFrame(() => z.classList.add('ouvert')));
+      z.addEventListener('click', () => { z.classList.remove('ouvert'); setTimeout(() => z.remove(), 320); });
+    }));
+  })();
 
   // une nouvelle version est en ligne : la page se met à jour quand on revient dessus
   (function () {
