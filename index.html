@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agathe Tur – Management événementiel</title>
-<meta name="version" content="20261219-155241">
+<meta name="version" content="20261219-164746">
 <meta name="claude:search" content="Portfolio d'étudiante en management événementiel, présenté comme un carnet en feutrine posé sur un bureau. On tourne les pages pour découvrir le parcours, les expériences, les infos, les hobbies et les contacts, avec des animations de mains, de paillettes et d'appareil photo. Style CV interactif, scrapbook.">
 <style>
   .chargement { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: #5a3520;
@@ -574,7 +574,7 @@
     color: #5a3b06; font: 700 20px/1.1 Caveat, cursive; box-shadow: 0 0 0 2px #fff7cf inset, 0 4px 0 #d9a514, 0 8px 16px rgba(40, 20, 10, .35); }
   /* ===== téléphone tenu en hauteur : des trombones plus petits laissent plus de place au carnet ===== */
   @media (max-aspect-ratio: 3 / 4) {
-    .trombones img { height: clamp(46px, 8.4vh, 84px); }
+    .trombones img { height: clamp(42px, 7.2vh, 84px); }
   }
   /* ===== téléphone tenu à l'horizontale : un écran large mais très bas ===== */
   @media (orientation: landscape) and (max-height: 500px) {
@@ -2189,7 +2189,8 @@
     function cadrages() {
       const portrait = innerWidth < innerHeight;
       return [
-        { x: 725, y: 143.75, w: 820, h: 749.375, mode: 'hauteur' },                   // 0 : la couverture en entier de haut en bas (le bouton « voir mon parcours » reste visible), le bureau autour
+        { x: 725, y: 143.75, w: 820, h: 749.375, mode: portrait ? 'contain' : 'hauteur' },   // 0 : la couverture en entier de haut en bas (le bouton « voir mon parcours » reste visible), le bureau autour
+                                                                                   //     (sur un téléphone en hauteur : en entier aussi en largeur, à côté des trombones)
         portrait ? { x: 560, y: 110, w: 1000, h: 820, mode: 'contain' }            // 1 : le bureau, cahier fermé
                  : { x: 0, y: 0, w: 1672, h: 941, mode: 'cover' },
         portrait ? { x: 190, y: 140, w: 1340, h: 790, mode: 'contain' }            // 2 : le cahier ouvert
