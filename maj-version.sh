@@ -6,3 +6,4 @@ V=$(date +%Y%m%d-%H%M%S)
 sed -i '' "s|<meta name=\"version\" content=\"[^\"]*\">|<meta name=\"version\" content=\"$V\">|" index.html
 printf '%s\n' "$V" > version.txt
 echo "version $V"
+python3 faire-tel.py    # la version téléphone suit toujours le carnet

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agathe Tur – Management événementiel</title>
-<meta name="version" content="20261219-170920">
+<meta name="version" content="20261219-172421">
 <meta name="claude:search" content="Portfolio d'étudiante en management événementiel, présenté comme un carnet en feutrine posé sur un bureau. On tourne les pages pour découvrir le parcours, les expériences, les infos, les hobbies et les contacts, avec des animations de mains, de paillettes et d'appareil photo. Style CV interactif, scrapbook.">
 <style>
   .chargement { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: #5a3520;
@@ -1743,7 +1743,7 @@
       const im = new Image(); im.src = 'assets/main-manche.webp';
       im.decode().then(() => {
         const c = document.createElement('canvas'); c.width = MAIN.w; c.height = 1;
-        c.getContext('2d').drawImage(im, 0, MAIN.h - 2, MAIN.w, 1, 0, 0, MAIN.w, 1);
+        c.getContext('2d').drawImage(im, 0, im.naturalHeight - 2, im.naturalWidth, 1, 0, 0, MAIN.w, 1);   // quelle que soit la taille du fichier
         bras.forEach(b => b.style.setProperty('--manche', `url(${c.toDataURL()})`));
       }).catch(() => {});
     })();
@@ -2604,7 +2604,7 @@
     await Promise.all([img.decode(), document.fonts.load('31px "Patrick Hand"')]);
     const cv = document.createElement('canvas'); cv.width = 1312; cv.height = 1199;
     const ctx = cv.getContext('2d');
-    ctx.drawImage(img, 0, 0);
+    ctx.drawImage(img, 0, 0, 1312, 1199);
     ctx.font = '31px "Patrick Hand"'; ctx.fillStyle = '#2a1c1a'; ctx.textBaseline = 'alphabetic';
     const mots = texte.textContent, L = ligne.getTotalLength();
     let pos = L / 2 - ctx.measureText(mots).width / 2;
