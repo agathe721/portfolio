@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agathe Tur – Management événementiel</title>
+<meta name="version" content="20261219-175239">
+<meta name="description" content="Portfolio d'Agathe Tur, étudiante en management, à la recherche d'un stage dans l'événementiel.">
+<meta name="theme-color" content="#b97a52">
+<!-- Version téléphone : une simple page qu'on fait défiler, très légère (les images n'arrivent qu'en approchant) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root { --encre: #2f2a44; --rose: #e0679a; --violet: #7b4fa8; --creme: #fbf6ec; --kraft: #d9b48a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--encre); font: 19px/1.4 "Patrick Hand", "Comic Sans MS", cursive;
+    background: #b97a52 url(mobile/bureau-flou.webp) center top / cover no-repeat;
+    background-color: #b97a52;
+  }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(rgba(150, 92, 58, .55), rgba(120, 70, 45, .7)), #b97a52; }
+  img { display: block; max-width: 100%; }
+  h2, h3, .main { font-family: Caveat, cursive; }
+
+  /* les trombones, en haut : on va directement à une partie */
+  nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-around; gap: 2px;
+    padding: 6px 4px calc(6px); padding-top: max(6px, env(safe-area-inset-top));
+    background: rgba(255, 246, 236, .92); box-shadow: 0 2px 10px rgba(60, 30, 15, .25); }
+  nav a { flex: 1; display: flex; justify-content: center; }
+  nav img { height: 46px; width: auto; filter: drop-shadow(0 1px 1px rgba(60, 30, 15, .3)); }
+
+  main { max-width: 560px; margin: 0 auto; padding: 14px 12px 40px; }
+  section { margin: 0 0 34px; }
+
+  /* une page du carnet : papier crème ligné, avec la spirale à gauche */
+  .page { position: relative; background: var(--creme); border-radius: 6px 14px 14px 6px; padding: 22px 18px 22px 34px;
+    box-shadow: 0 3px 4px rgba(60, 30, 15, .25), 0 12px 24px rgba(60, 30, 15, .25);
+    background-image: repeating-linear-gradient(transparent 0 30px, rgba(120, 140, 200, .22) 30px 31px); }
+  .page::before { content: ""; position: absolute; left: 8px; top: 14px; bottom: 14px; width: 14px;
+    background: radial-gradient(circle at 7px 7px, #6d5a55 0 4px, #e9dfd0 4.5px 6px, transparent 6.5px) 0 0 / 14px 26px repeat-y; }
+  h2 { margin: 0 0 10px; font-size: 44px; line-height: 1; color: var(--violet); text-align: center; }
+  h2 small { display: block; font-size: 24px; color: var(--rose); }
+  h3 { margin: 0; font-size: 28px; line-height: 1.05; color: var(--encre); }
+  p { margin: 0 0 10px; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 0 0 5px; }
+  li::marker { color: var(--rose); content: "★  "; font-size: .8em; }
+
+  /* l'accueil : la couverture du carnet */
+  #accueil { text-align: center; }
+  .couverture { width: 100%; border-radius: 10px; box-shadow: 0 6px 10px rgba(40, 20, 10, .3), 0 20px 40px rgba(40, 20, 10, .3); }
+  .couverture { height: auto; }
+  .indice { margin: 14px 0 0; font: 700 26px Caveat, cursive; color: #fff3e6; }
+  .bouton { display: inline-block; margin-top: 16px; padding: 8px 22px 10px; border-radius: 999px; text-decoration: none;
+    font: 700 28px/1 Caveat, cursive; color: var(--encre); background: #ffe28a; border: 3px dashed #e0679a;
+    box-shadow: 0 3px 6px rgba(60, 30, 15, .3); }
+
+  /* polaroïds */
+  .polaroids { display: flex; justify-content: center; gap: 12px; margin: 6px 0 14px; }
+  .polaroid { background: #fff; padding: 8px 8px 0; border-radius: 3px; box-shadow: 0 2px 3px rgba(70, 35, 15, .25), 0 8px 14px rgba(70, 35, 15, .25); }
+  .polaroid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #eee; }
+  .polaroid span { display: block; text-align: center; font: 700 22px/1.6 Caveat, cursive; color: var(--violet); }
+  .polaroids .polaroid { width: 46%; }
+  .polaroids .polaroid:first-child { rotate: -4deg; } .polaroids .polaroid:last-child { rotate: 3deg; }
+
+  /* les expériences */
+  .xp { display: grid; gap: 12px; margin: 0 0 22px; }
+  .xp .polaroid { width: 62%; margin: 0 auto; rotate: -2deg; }
+  .xp:nth-of-type(even) .polaroid { rotate: 2.5deg; }
+  .fiche-xp { background: #fff; border-radius: 4px; padding: 14px 14px 12px; box-shadow: 0 2px 6px rgba(60, 30, 15, .2); position: relative; }
+  .fiche-xp::before { content: ""; position: absolute; top: -9px; left: 50%; width: 80px; height: 20px; margin-left: -40px;
+    background: rgba(236, 160, 190, .75); rotate: -2deg; }
+  .structure { color: var(--rose); font-size: 19px; }
+  .petit { color: #6b6378; font-size: 16px; margin-bottom: 4px; }
+
+  /* les infos : le papier des études et les feuilles du trieur */
+  .papier { background: #fff; padding: 18px 16px 12px; border-radius: 3px; rotate: -.6deg; box-shadow: 0 3px 8px rgba(60, 30, 15, .25); margin-bottom: 22px; }
+  .papier h3 { font-size: 34px; color: var(--violet); margin-bottom: 8px; text-align: center; }
+  .etude { margin: 0 0 12px; }
+  .etude b { font-family: Caveat, cursive; font-size: 25px; }
+  .feuille { position: relative; background: #fffdf8; border-radius: 0 6px 6px 6px; padding: 16px 16px 12px; margin: 34px 0 0;
+    box-shadow: 0 3px 8px rgba(60, 30, 15, .22); }
+  .feuille .onglet { position: absolute; top: -28px; left: 0; padding: 2px 16px 0; height: 30px; border-radius: 10px 10px 0 0;
+    font: 700 22px/28px Caveat, cursive; color: var(--encre); }
+  .feuille h3 { color: var(--violet); margin-bottom: 4px; }
+  .rose .onglet { background: #f6b3cc; } .violet .onglet { background: #c9b1e8; } .bleu .onglet { background: #a9cdf0; } .jaune .onglet { background: #f7dc7c; }
+  .langue { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed #d8cbb8; padding: 4px 0; }
+  .langue span:last-child { color: var(--rose); text-align: right; }
+
+  .benevolat h3.titre-bloc { text-align: center; font-size: 36px; color: var(--violet); margin: 30px 0 10px; }
+  .etoile { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: start; background: #fff; border-radius: 10px;
+    padding: 12px; margin: 0 0 14px; box-shadow: 0 2px 6px rgba(60, 30, 15, .2); }
+  .etoile img { width: 74px; height: auto; }
+  .xp .polaroid img { aspect-ratio: 4 / 3.4; }
+  .etoile ul { grid-column: 1 / -1; }
+
+  /* les hobbies */
+  .hobby { margin: 0 0 26px; }
+  .hobby h3 { font-size: 36px; color: var(--rose); text-align: center; }
+  .grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 12px; }
+  .grille img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: 4px solid #fff; border-radius: 2px; background: #eee;
+    box-shadow: 0 2px 4px rgba(60, 30, 15, .25); }
+  .grille img:nth-child(3n+1) { rotate: -1.5deg; } .grille img:nth-child(3n+2) { rotate: 1deg; } .grille img:nth-child(3n) { rotate: -.5deg; }
+  .guitare img { width: 100%; height: auto; border: 6px solid #fff; box-shadow: 0 2px 6px rgba(60, 30, 15, .3); rotate: -1.5deg; margin: 10px 0 12px; }
+  .sous { font-family: Caveat, cursive; font-weight: 700; font-size: 24px; color: var(--violet); margin: 6px 0 0; }
+
+  /* les contacts : le post-it */
+  .postit { background: #fdf08a; padding: 22px 20px 18px; rotate: -1.5deg; box-shadow: 0 3px 4px rgba(60, 40, 10, .25), 0 14px 22px rgba(60, 40, 10, .25);
+    font-size: 21px; max-width: 420px; margin: 0 auto; }
+  .postit h3 { font-size: 38px; color: #b2335e; margin-bottom: 10px; }
+  .postit p { margin: 0 0 8px; display: flex; gap: 10px; align-items: baseline; }
+  .postit a { color: var(--encre); }
+  .postit i { font-style: normal; width: 22px; text-align: center; flex: none; }
+  .postit small { display: block; font-size: 16px; color: #6b5a2a; margin: -6px 0 8px 32px; }
+
+  footer { text-align: center; font-size: 16px; color: #fff3e6; padding: 0 0 30px; }
+  footer a { color: #fff3e6; }
+  .nouvelle-version { position: fixed; left: 50%; top: 70px; translate: -50% 0; z-index: 20; background: #ffe28a; border: 0; border-radius: 999px;
+    padding: 8px 18px; font: 700 20px Caveat, cursive; box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
+</style>
+</head>
+<body>
+<nav aria-label="Aller à une partie">
+  <a href="#accueil"><img src="mobile/tr-accueil.webp" alt="Accueil" width="150" height="138"></a>
+  <a href="#moi"><img src="mobile/tr-moi.webp" alt="Moi" width="150" height="119"></a>
+  <a href="#experiences"><img src="mobile/tr-experiences.webp" alt="Expériences" width="150" height="132"></a>
+  <a href="#infos"><img src="mobile/tr-infos.webp" alt="Infos" width="150" height="112"></a>
+  <a href="#hobbies"><img src="mobile/tr-hobbies.webp" alt="Mes hobbies" width="150" height="112"></a>
+  <a href="#contacts"><img src="mobile/tr-contacts.webp" alt="Contacts" width="150" height="99"></a>
+</nav>
+
+<main>
+  <section id="accueil">
+    <a href="#moi" aria-label="Voir mon parcours"><img class="couverture" src="mobile/couverture.webp" width="760" height="695" alt="Carnet « Management événementiel » d'Agathe Tur : stage de 2 à 4 mois à partir de mai 2027, en France ou à l'international"></a>
+    <p class="indice">Fais défiler vers le bas ↓</p>
+  </section>
+
+  <section id="moi" class="page">
+    <h2>Moi</h2>
+    <div class="polaroids">
+      <div class="polaroid"><img src="mobile/moi-chateau.webp" width="440" height="440" alt="Agathe devant un château, bras levé"></div>
+      <div class="polaroid"><img src="mobile/moi-saule.webp" width="440" height="414" alt="Agathe sous un saule pleureur"></div>
+    </div>
+    <p>Étudiante en 2<sup>e</sup> année de Bachelor Management, International Business à TBS Education (English Track), actuellement en échange à East China Normal University, à Shanghai, jusqu’en janvier 2027.</p>
+    <p>Je recherche un stage de 2 à 4 mois à partir de mai 2027, dans l’événementiel, en France ou à l’international, pour découvrir ce domaine qui m’attire.</p>
+  </section>
+
+  <section id="experiences" class="page">
+    <h2>mes expériences</h2>
+    <div id="liste-xp"></div>
+  </section>
+
+  <section id="infos" class="page">
+    <h2>Infos</h2>
+    <div class="papier">
+      <h3>Mes études</h3>
+      <div class="etude"><b>East China Normal University</b><br>Global China Programme · Shanghai, Chine<div class="petit">09/2026 – 01/2027</div>Apprentissage du chinois, histoire, culture et économie de la Chine, avec des étudiants du monde entier</div>
+      <div class="etude"><b>TBS Education</b><br>Bachelor Management, International Business · Toulouse<div class="petit">2025 – 2028</div>English Track : marketing, management, comptabilité</div>
+      <div class="etude"><b>Baccalauréat général, mention Bien</b><br>Lycée Pablo Picasso<div class="petit">2022 – 2025</div>Spécialités SES et mathématiques, option mathématiques expertes</div>
+    </div>
+
+    <div class="feuille rose"><span class="onglet">Qualité</span>
+      <h3>Mes qualités</h3>
+      <ul><li>Organisée et rigoureuse</li><li>Réactive face aux imprévus</li><li>Sens du service</li><li>Esprit d’équipe</li><li>Aisance relationnelle</li></ul>
+    </div>
+    <div class="feuille violet"><span class="onglet">Skills</span>
+      <h3>Mes compétences</h3>
+      <ul><li>Accueil et relation client</li><li>Gestion de l’affluence</li><li>Animation de groupes</li><li>Organisation d’activités</li><li>Communication en français et en anglais</li></ul>
+    </div>
+    <div class="feuille bleu"><span class="onglet">Langage</span>
+      <h3>Les langues que je parle</h3>
+      <div class="langue"><span>Français</span><span>langue maternelle</span></div>
+      <div class="langue"><span>Anglais</span><span>courant · IELTS 7/9</span></div>
+      <div class="langue"><span>Espagnol</span><span>A2</span></div>
+      <div class="langue"><span>Chinois</span><span>bases</span></div>
+    </div>
+    <div class="feuille jaune"><span class="onglet">Certification</span>
+      <h3>Mes certifications</h3>
+      <ul><li>IELTS : 7/9 (déc. 2025)</li><li>BAFA : Brevet d’Aptitude aux Fonctions d’Animateur</li><li>Juge de gymnastique : niveaux 9 à 4</li><li>Permis B : permis voiture</li></ul>
+    </div>
+
+    <div class="benevolat">
+      <h3 class="titre-bloc">Bénévolat</h3>
+      <div id="liste-benevolat"></div>
+    </div>
+  </section>
+
+  <section id="hobbies" class="page">
+    <h2>Mes hobbies !</h2>
+    <div class="hobby">
+      <h3>Le sport</h3>
+      <p>Parmi mes hobbies, il y a surtout le sport : gymnastique en compétition (championnat de France), ski, randonnée, surf, voile et wingfoil.</p>
+      <div class="grille" data-photos="ski-deguise:Au ski, déguisée en cochon rose avec un enfant|rando-antenne:En randonnée, au sommet près d’une antenne|gym-barres-1:Gymnastique, aux barres asymétriques|ski-amies:En ski de randonnée avec une amie|rando-montagne:En randonnée, en haut d’une montagne|catamaran:Sur un catamaran|surf:Avec ma planche de surf|gym-barres-2:Gymnastique, aux barres asymétriques|gym-medaille:Médaillée en compétition de gymnastique|wingfoil:Sur la plage avec une aile de wingfoil"></div>
+      <p class="sous">Ce qu’il m’apporte :</p>
+      <ul><li>la concentration et la précision</li><li>l’assiduité et la persévérance</li><li>le dépassement de soi</li><li>le goût de la découverte</li><li>l’esprit d’équipe</li><li>l’adaptation face à l’imprévu</li></ul>
+    </div>
+    <div class="hobby">
+      <h3>Le voyage</h3>
+      <p>Voyager, c’est mon autre passion : Londres, Lisbonne, Séville, et la Chine pendant mon échange à Shanghai.</p>
+      <div class="grille" data-photos="voyage-muraille-2:Sur la Grande Muraille de Chine, drapeaux à la main|voyage-lac-gele:Devant un lac de montagne, dans la neige|voyage-londres:À Londres, sur la Tamise devant le Tower Bridge|voyage-tianmen:Devant la porte du Ciel, au mont Tianmen|voyage-seville:À Séville, place d’Espagne|voyage-palmiers:Sous les palmiers, la tête en l’air|voyage-shanghai:À Shanghai, sur le Bund, de nuit|voyage-plage:Au bord de la mer, en voyage|voyage-falaise:En haut des falaises, au bord de l’océan|voyage-lisbonne:À Lisbonne, devant le pont du 25-Avril|voyage-yuyuan:À Shanghai, devant le jardin Yuyuan|voyage-zhangjiajie:Dans les montagnes de Zhangjiajie, en Chine|voyage-plage-amies:Sur la plage avec des amies|voyage-muraille-1:Sur la Grande Muraille de Chine|voyage-coucher-soleil:Coucher de soleil sur les falaises, entre amis|voyage-amies:Avec des amies, en maillots du Brésil|voyage-neige:Randonnée sur un sentier enneigé"></div>
+      <p class="sous">Ce que ça m’a apporté :</p>
+      <ul><li>l’indépendance et l’autonomie</li><li>la gestion d’un budget</li><li>des rencontres avec des gens du monde entier</li><li>la gestion du stress</li><li>l’ouverture à d’autres cultures</li><li>l’organisation de voyages</li><li>l’envie de découverte</li></ul>
+    </div>
+    <div class="hobby guitare">
+      <h3>La guitare</h3>
+      <img src="mobile/h-guitare.webp" width="640" height="360" loading="lazy" decoding="async" alt="En train de jouer de la guitare et de chanter">
+      <p class="sous">Ce que ça m’apporte :</p>
+      <ul><li>développe ma créativité</li><li>le sens du rythme</li><li>sortir de ma zone de confort quand je joue devant des amis ou dans un bar</li><li>et surtout, c’est une activité qui me détend</li></ul>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="postit">
+      <h3>Me contacter</h3>
+      <p><i>☎</i><a href="tel:+33622948773">06 22 94 87 73</a></p>
+      <p><i>☎</i><a href="tel:+8618116354475">+86 181 1635 4475</a></p>
+      <small>(de décembre au 20 janvier)</small>
+      <p><i>✉</i><a href="mailto:agathe.tur@sfr.fr">agathe.tur@sfr.fr</a></p>
+      <p><i><b>in</b></i>Agathe Tur</p>
+      <p><i>⌖</i>France</p>
+    </div>
+  </section>
+</main>
+<footer><a href="./?ordi">Voir la version ordinateur (carnet animé)</a></footer>
+
+<script>
+  // les expériences et le bénévolat
+  const XP = [
+    ['camping-soleil', 'Argelès-sur-Mer', 'Employée de restauration', 'Camping Le Soleil · CDD', 'juil. 2026 – août 2026 · 2 mois', 'Argelès-sur-Mer, Occitanie, France · Sur site',
+      ['Accueil et service des clients du camping en pleine saison estivale.', 'Travail en équipe et en rythme soutenu, avec un grand nombre de clients à gérer.', 'Respect des règles d’hygiène et de sécurité propres à la restauration.', 'Cette expérience m’a apporté résistance au stress, rapidité d’exécution et sens du service.']],
+    ['sun-lovers', 'Albufeira', 'Réceptionniste', 'Sun Lovers Hostel · Stage', 'mai 2026 – juin 2026 · 2 mois', 'Albufeira, Faro, Portugal · Sur site',
+      ['Accueil des voyageurs, gestion des arrivées et des départs.', 'Information et conseil des clients sur l’établissement et la région ainsi que vente d’activités touristiques en lien avec des partenaires.', 'Communication quotidienne avec une clientèle internationale et échange avec les partenaires de l’entreprise.', 'Cela m’a apporté autonomie, aisance à l’oral dans un contexte multiculturel et expérience professionnelle à l’étranger.']],
+    ['noel-toulouse', 'Toulouse', 'Vente artisanale marché de Noël de Toulouse', 'Stand marché de Noël · CDD temps partiel', 'nov. 2025 – déc. 2025 · 1 mois', 'Toulouse, Occitanie, France · Sur site',
+      ['Accueil et conseil de la clientèle sur un stand de produits artisanaux.', 'Vente, encaissement et mise en valeur des produits.', 'J’y ai renforcé mon sens du contact et ma capacité à travailler en période de forte affluence.']],
+    ['ucpa-hyeres', 'Hyères', 'Animatrice colonie de vacances', 'UCPA · CDD', 'août 2025 · 1 mois', 'Hyères, Provence-Alpes-Côte d’Azur, France · Sur site',
+      ['Encadrement et animation d’un groupe d’enfants/d’adolescents pendant un séjour de vacances.', 'Assistante sanitaire : gestion quotidienne des médicaments des enfants et suivi de leurs fiches sanitaires.', 'Organisation d’activités, attention à la sécurité et au bien-être du groupe.', 'Cela m’a appris la responsabilité, le leadership ainsi que l’esprit d’équipe.']],
+    ['ucpa-saint-cyprien', 'Saint-Cyprien', 'Animatrice en centre aéré', 'UCPA · Saint-Cyprien · CDD', 'août 2024 · 1 mois', 'Saint-Cyprien, Occitanie, France · Sur site',
+      ['Préparation et encadrement d’activités, sécurité et bien-être des enfants.', 'Échanges quotidiens avec les familles et l’équipe d’animation.', 'Cela m’a appris à m’adapter à de nouveaux groupes qui changent chaque jour ainsi qu’aux demandes variées des parents.']],
+    ['ufcv-bordeaux', 'Bordeaux', 'Animatrice colonie de vacances', 'UFCV · CDD', 'juil. 2024 – août 2024 · 1 mois', 'Bordeaux, Nouvelle-Aquitaine, France · Sur site',
+      ['Animation et encadrement d’un groupe d’enfants/d’adolescents au sein d’un organisme engagé pour la mixité sociale.', 'Organisation d’activités accessibles à tous, avec une attention portée à l’inclusion de chacun.', 'J’ai développé mon sens de l’écoute et de la responsabilité.']],
+    ['glaces', 'Argelès-sur-Mer', 'Vente de glaces artisanales', 'La maison de la glace · CDD', 'août 2023 · 1 mois', 'Argelès-sur-Mer, Occitanie, France · Sur site',
+      ['Accueil et conseil de la clientèle en haute saison touristique.', 'Service, encaissement et gestion de l’affluence.', 'Cela m’a apporté une première expérience professionnelle, rigueur et ponctualité.']]
+  ];
+  const BENEVOLAT = [
+    ['gym', 'Coach et juge bénévole en gymnastique', 'USCM GYM Perpignan', 'sept. 2022 – juin 2024 · 1 an 10 mois · Perpignan, Occitanie, France · Sur site',
+      ['Encadrement des gymnastes de petit niveau, tous les samedis après-midi.', 'Animation de stages d’une semaine pendant les vacances scolaires.', 'Juge bénévole en compétition.', 'Ce que cela m’a apporté : leadership, patience, sens des responsabilités et goût de la transmission.']],
+    ['tbs', 'Membre de la Team Promo', 'TBS Education', 'sept. 2025 – avr. 2026 · 8 mois · Toulouse, Occitanie, France · Sur site',
+      ['Représentation de l’école lors de salons et de journées portes ouvertes.', 'Accueil des candidats lors de concours, pour les rassurer et les orienter.', 'Présentation de TBS Éducation dans les lycées et conseil aux futurs étudiants dans leur recherche d’études.', 'Ce que cela m’a apporté : aisance à l’oral, sens de l’accueil et participation à la mise en place d’un événement.']],
+    ['lycee', 'Portes ouvertes de mon lycée', 'Lycée général et technologique Pablo Picasso', 'sept. 2022 – juin 2025 · 2 ans 10 mois · Perpignan, Occitanie, France · Sur site',
+      ['Participation chaque année aux portes ouvertes de mon lycée afin de présenter le lycée et mes spécialités aux futurs élèves.']]
+  ];
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const liste = pts => '<ul>' + pts.map(p => '<li>' + p + '</li>').join('') + '</ul>';
+  const xp = document.getElementById('liste-xp');
+  XP.forEach(([img, legende, titre, structure, dates, lieu, pts]) => {
+    const b = el('article', 'xp');
+    b.append(el('div', 'polaroid', `<img src="mobile/xp-${img}.webp" loading="lazy" decoding="async" alt="${titre}"><span>${legende}</span>`));
+    b.append(el('div', 'fiche-xp', `<h3>${titre}</h3><div class="structure">${structure}</div><div class="petit">${dates}<br>${lieu}</div>${liste(pts)}`));
+    xp.append(b);
+  });
+  const bene = document.getElementById('liste-benevolat');
+  BENEVOLAT.forEach(([img, titre, structure, infos, pts]) => {
+    bene.append(el('article', 'etoile', `<img src="mobile/etoile-${img}.webp" loading="lazy" decoding="async" alt=""><div><h3>${titre}</h3><div class="structure">${structure}</div><div class="petit">${infos}</div></div>${liste(pts)}`));
+  });
+  // les photos des hobbies : petites, et seulement quand on approche
+  document.querySelectorAll('.grille[data-photos]').forEach(g => {
+    g.dataset.photos.split('|').forEach(p => { const [n, alt] = p.split(':');
+      const i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = alt; i.src = `mobile/h-${n}.webp`; g.append(i); });
+  });
+
+  // une nouvelle version est en ligne : la page se met à jour quand on revient dessus
+  (function () {
+    const ici = document.querySelector('meta[name="version"]').content;
+    const enLigne = async () => { try { const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }); return r.ok ? (await r.text()).trim() : null; } catch (e) { return null; } };
+    const verifier = async auRetour => { const v = await enLigne(); if (!v || v === ici) return;
+      if (auRetour) return location.reload();
+      if (!document.querySelector('.nouvelle-version')) { const b = el('button', 'nouvelle-version', 'Nouvelle version : toucher pour mettre à jour'); b.onclick = () => location.reload(); document.body.append(b); } };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verifier(true); });
+    setInterval(() => verifier(false), 300000);
+  })();
+</script>
+</body>
+</html>
