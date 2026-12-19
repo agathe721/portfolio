@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agathe Tur – Management événementiel</title>
-<meta name="version" content="20261219-170149">
+<meta name="version" content="20261219-170920">
 <meta name="claude:search" content="Portfolio d'étudiante en management événementiel, présenté comme un carnet en feutrine posé sur un bureau. On tourne les pages pour découvrir le parcours, les expériences, les infos, les hobbies et les contacts, avec des animations de mains, de paillettes et d'appareil photo. Style CV interactif, scrapbook.">
 <style>
   .chargement { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: #5a3520;
@@ -578,6 +578,10 @@
     .trieur .chemise { filter: drop-shadow(0 10px 14px rgba(70, 35, 15, .32)); }
     .feuille-trieur.dehors, .feuille-trieur.dehors.tenue { filter: drop-shadow(0 4px 6px rgba(70, 38, 15, .3)); }
     .fond-flou { filter: blur(12px) brightness(.75) saturate(1.1); }
+    /* les ombres portées des grands objets du bureau : sur iPhone, chacune réclame une grande image en mémoire */
+    .paillettes *:not(.etoile):not(.etoile *), .trieur, .trieur *, .main, .porte, .monde .papier img,
+    .trieur .chemise, .feuille-trieur.dehors, .feuille-trieur.dehors.tenue, .trieur.accueille .chemise { filter: none !important; }
+    .zoom-etoile .voile { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(70, 35, 50, .5); }
   }
   /* ===== téléphone tenu en hauteur : des trombones plus petits laissent plus de place au carnet ===== */
   @media (max-aspect-ratio: 3 / 4) {
@@ -676,12 +680,13 @@
     // les photos des hobbies (la moitié du poids du site) ne servent qu'à la fin : elles arrivent pendant qu'on regarde le carnet
     const PHOTOS = window.PHOTOS_HOBBIES = { fait: 0, total: 0, pret: null };
     let finir; PHOTOS.pret = new Promise(r => finir = r);
+    const TACTILE = matchMedia('(pointer: coarse)').matches;
     function photosHobbies() {
       const ims = [...document.querySelectorAll('img[data-src]')]; PHOTOS.total = ims.length;
       if (!ims.length) return finir();
       ims.forEach(im => { const fin = () => { if (++PHOTOS.fait >= PHOTOS.total) finir(); };
         im.addEventListener('load', fin, { once: true }); im.addEventListener('error', fin, { once: true });
-        im.src = im.dataset.src; im.removeAttribute('data-src'); });
+        im.src = TACTILE ? im.dataset.src.replace(/assets\/hobby\/([^/?]+)\.(webp|jpg)/, 'assets/hobby/m/$1.jpg') : im.dataset.src; im.removeAttribute('data-src'); });   // téléphone : des photos plus petites (4 fois moins de mémoire)
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
   })();
